@@ -6,6 +6,7 @@ spec:
   options:
     create_host_user: true
     create_host_user_mode: drop
+    create_host_user_default_shell: /bin/bash
   allow:
     logins:
       - "{{internal.logins}}"
