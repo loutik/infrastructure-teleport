@@ -1,0 +1,19 @@
+kind: role
+version: v8
+metadata:
+  name: grp-aud-data
+spec:
+  options:
+    create_host_user: true
+    create_host_user_mode: drop
+  allow:
+    logins:
+      - "{{internal.logins}}"
+    host_groups:
+      - "adm"
+      - "systemd-journal"
+    node_labels:
+      zone: "data"
+    rules:
+      - resources: ["event", "session", "audit_query"]
+        verbs: ["list", "read"]

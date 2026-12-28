@@ -1,0 +1,22 @@
+kind: role
+version: v8
+metadata:
+  name: grp-ops-backup
+spec:
+  options:
+    create_host_user: true
+    create_host_user_mode: drop
+  allow:
+    logins:
+      - "{{internal.logins}}"
+    host_groups:
+      - "adm"
+      - "systemd-journal"
+    host_sudoers:
+      - "ALL=(root) NOPASSWD: /usr/bin/systemctl status *, /usr/bin/systemctl restart *, /usr/bin/journalctl *"
+    node_labels:
+      zone: "backup"
+  deny:
+    rules:
+      - resources: ["event", "session", "audit_query"]
+        verbs: ["list", "read", "create", "update", "delete"]

@@ -1,0 +1,21 @@
+kind: role
+version: v8
+metadata:
+  name: grp-adm-backup
+spec:
+  options:
+    create_host_user: true
+    create_host_user_mode: drop
+  allow:
+    logins:
+      - "{{internal.logins}}"
+    host_groups:
+      - "sudo"
+    host_sudoers:
+      - "ALL=(ALL) NOPASSWD: ALL"
+    node_labels:
+      zone: "backup"
+  deny:
+    rules:
+      - resources: ["event", "session", "audit_query"]
+        verbs: ["list", "read", "create", "update", "delete"]
