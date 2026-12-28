@@ -1,72 +1,63 @@
-# Template `README.md` pour les dépôts d’infrastructure
-
-## Prompt IA
-
-Tu es un ingénieur SRE senior garant du respect des bonnes pratiques de l’industrie. Ta mission est de rédiger le fichier `README.md` du projet en restant concis, clair et professionnel dans tes explications.
-
-Ci-dessous se trouve un template Markdown du `README.md`. Les commentaires entre crochets `[]` sont des instructions destinées à ton persona et ne doivent jamais apparaître dans le résultat final.
-
-Ta réponse doit contenir uniquement le résultat final, sans texte supplémentaire ni explication.
-
-Informations à prendre en compte :
-
-* [INSÉRER LES INFORMATIONS]
-
-````markdown
-# Infrastructure - <nom>
+# Infrastructure - Teleport
 
 ![Bannière Loutik](https://raw.githubusercontent.com/loutik/design-assets/main/banniere_loutik.png)
 
 ## Contexte
 
-[Présenter le contexte du dépôt, les objectifs du projet ainsi que la problématique résolue.]
+Ce dépôt contient les rôles Teleport utilisés pour gérer les droits d’accès aux serveurs de l’infrastructure Loutik. Les fichiers sont organisés par profil — administration (`adm`), audit (`aud`) et opérations (`ops`) — et par périmètre, par exemple `dev`, `prd` ou `backup`.
+
+Les procédures d’exploitation Teleport sont documentées sur [docs.loutik.fr](https://docs.loutik.fr). Pour appliquer les groupes sur Teleport, suivez la [procédure de création des groupes d’utilisateurs Teleport](https://docs.loutik.fr/infrastructure/bastion/procedures/creation-groupes-utilisateurs-teleport/).
 
 -----
 
 ## Structure du dépôt
 
-L’organisation du dépôt suit la logique suivante :
-
 ```text
-[Génération de l’arborescence du projet avec les dossiers et fichiers importants]
+.
+├── .github/
+│   ├── workflows/
+│   │   └── fuseline.yml
+│   └── pull_request_template.md
+├── groupes/
+│   ├── grp-adm-*.yaml
+│   ├── grp-aud-*.yaml
+│   └── grp-ops-*.yaml
+├── LICENSE.md
+└── readme.md
 ```
 
-- **`[<chemin>/]`** : [Description de l’utilité du dossier]
-- **`[<chemin>/<nom.extension>]`** : [Description de l’utilité du fichier]
+- **`groupes/`** : définitions YAML des rôles Teleport, réparties par profil (`adm`, `aud`, `ops`) et périmètre.
+- **`.github/workflows/fuseline.yml`** : déclenche le contrôle de sécurité partagé lors des pull requests et des mises à jour de `main`.
+- **`.github/pull_request_template.md`** : modèle de description et de vérification des pull requests.
+- **`LICENSE.md`** : licence du dépôt.
 
 -----
 
-## Utilisation de [nom]
+## Utilisation de ce dépôt
 
 ### 1. Cloner le dépôt localement
 
 ```bash
-git clone [URL du dépôt]
-cd [Nom du dépôt]
+git clone https://github.com/loutik/infrastructure-teleport.git
+cd infrastructure-teleport
 ```
 
-### 2. [Action à réaliser]
+### 2. Modifier un rôle
 
-[Description de l’action]
+Choisissez le fichier correspondant au profil et au périmètre concernés dans `groupes/`. Conservez le format et la version de ressource utilisés par les rôles existants. Faites relire toute modification des autorisations avant de la proposer.
 
-```bash
-[Exemple de commande]
-```
+### 3. Proposer et appliquer les changements
 
-### 3. [Action suivante]
-
-[Ajouter autant d’étapes que nécessaire]
+Ouvrez une pull request pour faire vérifier les changements. Après validation, appliquez les groupes en suivant la [procédure officielle](https://docs.loutik.fr/infrastructure/bastion/procedures/creation-groupes-utilisateurs-teleport/). Les autres procédures d’exploitation sont disponibles sur [docs.loutik.fr](https://docs.loutik.fr).
 
 -----
 
 ## Bonnes pratiques et sécurité
 
-1. **[Nom de la bonne pratique]** : [Description]
-2. **[Nom de la bonne pratique]** : [Description]
-
-```bash
-[Commande à exécuter si nécessaire]
-```
+1. **Appliquer le moindre privilège** : n’accordez que les accès strictement nécessaires au profil et au périmètre concernés.
+2. **Faire relire les changements** : vérifiez les permissions, les périmètres et les effets sur les accès avant toute application.
+3. **Protéger les informations sensibles** : ne placez aucun secret, identifiant ou donnée confidentielle dans les fichiers du dépôt.
+4. **Suivre les procédures documentées** : appliquez les rôles uniquement selon la documentation d’exploitation Teleport.
 
 -----
 
@@ -78,6 +69,5 @@ cd [Nom du dépôt]
 
 <div align="center">
 <br>
-<small><i>Dernière mise à jour : [jour mois année — Exemple : 15 avril 2026]</i></small>
+<small><i>Dernière mise à jour : 28 décembre 2026</i></small>
 </div>
-````
